@@ -4,7 +4,7 @@ name: Filmcraft
 tagline: Run Filmcraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-filmcraft/icon.svg
 category: Craft
-version: "0.6.0"
+version: "0.16.0"
 port: 5164
 description: >-
   This app allows you to run a Filmcraft server on your Umbrel device.

@@ -4,7 +4,7 @@ name: Vectorcraft
 tagline: Run Vectorcraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-vectorcraft/icon.svg
 category: Craft
-version: "0.9.0"
+version: "0.20.0"
 port: 5163
 description: >-
   This app allows you to run a Vectorcraft server on your Umbrel device.

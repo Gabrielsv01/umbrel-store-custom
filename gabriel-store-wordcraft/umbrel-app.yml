@@ -4,7 +4,7 @@ name: WordCraft
 tagline: Run WordCraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-wordcraft/icon.svg
 category: Craft
-version: "0.5.0"
+version: "0.14.0"
 port: 5170
 description: >-
   This app allows you to run a WordCraft server on your Umbrel device.

@@ -4,7 +4,7 @@ name: FigCraft
 tagline: Run FigCraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-figcraft/icon.svg
 category: Craft
-version: "0.5.1"
+version: "0.14.0"
 port: 5169
 description: >-
   This app allows you to run a FigCraft server on your Umbrel device.

@@ -4,7 +4,7 @@ name: PDFcraft
 tagline: Run PDFcraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-pdfcraft/icon.svg
 category: Craft
-version: "0.6.0"
+version: "0.17.0"
 port: 5166
 description: >-
   This app allows you to run a PDFcraft server on your Umbrel device.

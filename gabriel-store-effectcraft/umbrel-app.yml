@@ -4,7 +4,7 @@ name: Effectcraft
 tagline: Run Effectcraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-effectcraft/icon.svg
 category: Craft
-version: "0.8.0"
+version: "0.20.0"
 port: 5167
 description: >-
   This app allows you to run an Effectcraft server on your Umbrel device.

@@ -4,7 +4,7 @@ name: Photocraft
 tagline: Run Photocraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-photocraft/icon.svg
 category: Craft
-version: "0.7.0"
+version: "0.19.0"
 port: 5162
 description: >-
   This app allows you to run a Photocraft server on your Umbrel device.

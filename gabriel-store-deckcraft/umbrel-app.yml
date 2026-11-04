@@ -4,7 +4,7 @@ name: DeckCraft
 tagline: Run DeckCraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-deckcraft/icon.svg
 category: Craft
-version: "0.5.0"
+version: "0.14.1"
 port: 5172
 description: >-
   This app allows you to run a DeckCraft server on your Umbrel device.

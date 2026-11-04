@@ -4,7 +4,7 @@ name: SoundCraft
 tagline: Run SoundCraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-soundcraft/icon.svg
 category: Craft
-version: "0.5.0"
+version: "0.16.0"
 port: 5171
 description: >-
   This app allows you to run a SoundCraft server on your Umbrel device.

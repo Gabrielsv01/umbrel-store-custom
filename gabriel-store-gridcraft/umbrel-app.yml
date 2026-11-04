@@ -4,7 +4,7 @@ name: GridCraft
 tagline: Run GridCraft server on your Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-gridcraft/icon.svg
 category: Craft
-version: "0.5.0"
+version: "0.15.0"
 port: 5173
 description: >-
   This app allows you to run a GridCraft server on your Umbrel device.
