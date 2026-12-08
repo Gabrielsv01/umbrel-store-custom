@@ -6,7 +6,7 @@ import crypto from 'crypto';
 const AUTH_FAILURE_MESSAGE = 'Credenciais inválidas';
 
 async function auth(req: Request, res: Response) {
-    const { password } = req.body;
+    const { password } = (req?.body as any) || {};
     if (!password) return res.status(401).send(AUTH_FAILURE_MESSAGE);
     
     const isValid = await bcrypt.compare(password, PASSWORD_HASH);

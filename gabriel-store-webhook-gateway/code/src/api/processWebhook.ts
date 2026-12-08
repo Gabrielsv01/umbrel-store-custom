@@ -82,7 +82,7 @@ function createRequestContext(req: Request) {
     const normalizedSubPath = requestSubPath.replace(/^\/+|\/+$/g, '');
     const requestMethod = req.method.toUpperCase() as WebhookMethod;
     const isGetRequest = requestMethod === 'GET';
-    const payload = isGetRequest ? req.query : req.body;
+    const payload = isGetRequest ? (req.query || {}) : (req.body || {});
     const meta = buildBaseMeta(req, requestMethod, normalizedSubPath, payload);
 
     return {
@@ -218,10 +218,10 @@ function ensureDestinationConfigured(
     logAndRespond(res, {
         serviceName,
         status: 'failed',
-        summary: 'Destino não configurado',
+        summary: 'Serviço não configurado',
         payload,
-        httpStatus: 500,
-        body: 'Destino do webhook não configurado.',
+        httpStatus: 404,
+        body: 'Serviço de webhook não encontrado.',
         meta,
     });
     return false;
