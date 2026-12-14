@@ -45,6 +45,7 @@ alexa:
   filter:
     alexa:
       applicationId: ${ALEXA_APPLICATION_ID}
+      userIds: ${ALEXA_AUTHORIZED_USER_IDS}
 
 substream:
   destination: ${SUBSTREAM_WEBHOOK_URL}

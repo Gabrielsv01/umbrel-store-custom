@@ -264,6 +264,7 @@ function buildAlexaMatcher(raw: unknown): CompiledFilter {
         applicationId: cfg.applicationId !== undefined && cfg.applicationId !== null
             ? String(cfg.applicationId)
             : undefined,
+        userIds: toStringList(cfg.userIds).length > 0 ? toStringList(cfg.userIds) : undefined,
     };
     return (payload) => alexaskillFilter(payload, filterConfig);
 }
