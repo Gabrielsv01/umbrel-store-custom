@@ -1,0 +1,10 @@
+services:
+  alexa-skill:
+    image: gabrielsv01/alexa-n8n-skill:1.0.0
+    container_name: alexa-n8n-skill
+    restart: unless-stopped
+    ports:
+      - "5174:5174"
+    environment:
+      - PORT=5174
+      - N8N_URL=${N8N_URL:?N8N_URL is required}

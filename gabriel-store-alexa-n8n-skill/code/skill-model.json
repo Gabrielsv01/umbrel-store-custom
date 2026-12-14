@@ -1,0 +1,38 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "meu assistente",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "HelloWorldIntent",
+          "slots": [
+            {
+              "name": "CatchAll",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "olá {CatchAll}",
+            "diga {CatchAll}",
+            "fale {CatchAll}",
+            "hello {CatchAll}",
+            "{CatchAll}"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}

@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: gabriel-store-alexa-n8n-skill
+name: Alexa N8N Skill
+tagline: Expose your Alexa N8N Skill on Umbrel
+icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-alexa-n8n-skill/icon.svg
+category: Utilities
+version: "1.0.0"
+port: 5174
+description: >-
+  This app exposes your Alexa N8N Skill on Umbrel
+
+developer: Gabriel Vieira
+website: https://github.com/Gabrielsv01/umbrel-store-custom
+submitter: Gabriel Vieira
+submission: https://github.com/Gabrielsv01/umbrel-store-custom
+repo: https://github.com/Gabrielsv01/umbrel-store-custom
+support: https://github.com/Gabrielsv01/umbrel-store-custom/issues
+gallery: []
+releaseNotes: >-
+  First version of the API docker for Umbrel.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: "admin"

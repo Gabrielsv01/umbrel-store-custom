@@ -1,0 +1,19 @@
+{
+  "name": "alexa-n8n-skill",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-express-adapter": "^2.14.0",
+    "ask-sdk-model": "^1.86.0",
+    "axios": "^1.22.0",
+    "body-parser": "^2.4.0",
+    "express": "^5.3.0"
+  }
+}
