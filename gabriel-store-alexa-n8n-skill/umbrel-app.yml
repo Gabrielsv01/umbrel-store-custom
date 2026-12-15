@@ -4,7 +4,7 @@ name: Alexa N8N Skill
 tagline: Expose your Alexa N8N Skill on Umbrel
 icon: https://raw.githubusercontent.com/Gabrielsv01/umbrel-store-custom/main/gabriel-store-alexa-n8n-skill/icon.svg
 category: Utilities
-version: "1.0.1"
+version: "1.0.2"
 port: 5174
 description: >-
   This app exposes your Alexa N8N Skill on Umbrel

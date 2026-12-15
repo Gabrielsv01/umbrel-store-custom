@@ -8,6 +8,7 @@ const LAUNCH_MESSAGE = process.env.LAUNCH_MESSAGE || 'Olá! Como posso ajudar?';
 const ERROR_MESSAGE = process.env.ERROR_MESSAGE || 'Não consegui falar com o n8n.';
 const GENERIC_ERROR_MESSAGE = process.env.GENERIC_ERROR_MESSAGE || 'Desculpe, ocorreu um erro.';
 const REPROMPT_MESSAGE = process.env.REPROMPT_MESSAGE || 'Posso ajudar em mais alguma coisa?';
+const WAIT_MS = Number(process.env.WAIT_MS) || 6500;
 
 if (!N8N_URL) {
     console.error('Missing required env var: N8N_URL');
@@ -47,7 +48,7 @@ const HelloWorldIntentHandler = {
                 catchAll: slotValue,
                 userId: handlerInput.requestEnvelope.session.user.userId,
                 timestamp: new Date().toISOString()
-            }, { timeout: 3500 });
+            }, { timeout: WAIT_MS });
             speakOutput = (data && data.speak) || speakOutput;
         } catch (error) {
             console.error('Error forwarding to n8n:', error.message);
