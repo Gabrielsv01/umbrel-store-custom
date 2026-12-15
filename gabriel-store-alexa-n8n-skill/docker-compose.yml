@@ -8,5 +8,5 @@ services:
       - "5174:5174"
     environment:
       - PORT=5174
-      - N8N_URL=${N8N_URL:?N8N_URL is required}
+      - N8N_URL=${N8N_URL:-http://IP_DO_SEU_N8N:5678/webhook/alexa-skill}
     restart: unless-stopped
