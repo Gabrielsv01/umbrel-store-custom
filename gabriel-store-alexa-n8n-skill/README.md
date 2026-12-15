@@ -58,3 +58,9 @@ make push VERSION=1.0.0
 ## Endpoint
 
 - Skill: `POST /api/alexa`
+
+## Modelo de interação (Alexa)
+
+O arquivo `code/skill-model.json` é apenas um exemplo e não é lido pela aplicação.
+Para usá-lo: Alexa Developer Console → Build → JSON Editor → cole o conteúdo, troque o
+`invocationName` pelo nome da sua skill, salve e clique em **Build Model**.

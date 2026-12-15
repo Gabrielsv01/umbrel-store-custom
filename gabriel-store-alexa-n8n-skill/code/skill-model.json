@@ -1,38 +1,149 @@
 {
-  "interactionModel": {
-    "languageModel": {
-      "invocationName": "meu assistente",
-      "intents": [
-        {
-          "name": "AMAZON.CancelIntent",
-          "samples": []
+    "interactionModel": {
+        "languageModel": {
+            "invocationName": "olá xxx",
+            "intents": [
+                {
+                    "name": "AMAZON.CancelIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.HelpIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.StopIntent",
+                    "samples": []
+                },
+                {
+                    "name": "PararIntent",
+                    "slots": [],
+                    "samples": [
+                        "parar",
+                        "pare",
+                        "pode parar",
+                        "para por favor",
+                        "encerrar",
+                        "sair",
+                        "chega",
+                        "tchau",
+                        "é só isso",
+                        "obrigado"
+                    ]
+                },
+                {
+                    "name": "HelloWorldIntent",
+                    "slots": [
+                        {
+                            "name": "CatchAll",
+                            "type": "AMAZON.SearchQuery"
+                        }
+                    ],
+                    "samples": [
+                        "olá",
+                        "como vai você",
+                        "diga oi mundo",
+                        "diga oi",
+                        "oi",
+                        "diga olá mundo",
+                        "diga olá",
+                        "diga {CatchAll}",
+                        "fale {CatchAll}",
+                        "pergunte {CatchAll}",
+                        "responda {CatchAll}",
+                        "explique {CatchAll}",
+                        "conte {CatchAll}",
+                        "pesquise {CatchAll}",
+                        "procure {CatchAll}",
+                        "busque {CatchAll}",
+                        "mostre {CatchAll}",
+                        "liste {CatchAll}",
+                        "resuma {CatchAll}",
+                        "traduza {CatchAll}",
+                        "calcule {CatchAll}",
+                        "o que {CatchAll}",
+                        "qual {CatchAll}",
+                        "quais {CatchAll}",
+                        "quem {CatchAll}",
+                        "quando {CatchAll}",
+                        "onde {CatchAll}",
+                        "como {CatchAll}",
+                        "quanto {CatchAll}",
+                        "quantos {CatchAll}",
+                        "quantas {CatchAll}",
+                        "por que {CatchAll}",
+                        "será que {CatchAll}",
+                        "você sabe {CatchAll}",
+                        "me diga {CatchAll}",
+                        "me fale {CatchAll}",
+                        "ligue {CatchAll}",
+                        "desligue {CatchAll}",
+                        "ative {CatchAll}",
+                        "desative {CatchAll}",
+                        "inicie {CatchAll}",
+                        "execute {CatchAll}",
+                        "rode {CatchAll}",
+                        "crie {CatchAll}",
+                        "adicione {CatchAll}",
+                        "remova {CatchAll}",
+                        "apague {CatchAll}",
+                        "atualize {CatchAll}",
+                        "envie {CatchAll}",
+                        "mande {CatchAll}",
+                        "agende {CatchAll}",
+                        "anote {CatchAll}",
+                        "salve {CatchAll}",
+                        "verifique {CatchAll}",
+                        "consulte {CatchAll}",
+                        "eu quero {CatchAll}",
+                        "eu preciso {CatchAll}",
+                        "quero saber {CatchAll}",
+                        "preciso de {CatchAll}",
+                        "gostaria de {CatchAll}",
+                        "pode {CatchAll}",
+                        "você pode {CatchAll}",
+                        "me ajude com {CatchAll}",
+                        "me lembre {CatchAll}"
+                    ]
+                },
+                {
+                    "name": "AMAZON.NavigateHomeIntent",
+                    "samples": []
+                }
+            ],
+            "types": []
         },
-        {
-          "name": "AMAZON.HelpIntent",
-          "samples": []
+        "dialog": {
+            "intents": [
+                {
+                    "name": "HelloWorldIntent",
+                    "confirmationRequired": false,
+                    "prompts": {},
+                    "slots": [
+                        {
+                            "name": "CatchAll",
+                            "type": "AMAZON.SearchQuery",
+                            "confirmationRequired": false,
+                            "elicitationRequired": true,
+                            "prompts": {
+                                "elicitation": "Elicit.Slot.xxxxx"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "delegationStrategy": "ALWAYS"
         },
-        {
-          "name": "AMAZON.StopIntent",
-          "samples": []
-        },
-        {
-          "name": "HelloWorldIntent",
-          "slots": [
+        "prompts": [
             {
-              "name": "CatchAll",
-              "type": "AMAZON.SearchQuery"
+                "id": "Elicit.Slot.xxxxx",
+                "variations": [
+                    {
+                        "type": "PlainText",
+                        "value": "o que você quer?"
+                    }
+                ]
             }
-          ],
-          "samples": [
-            "olá {CatchAll}",
-            "diga {CatchAll}",
-            "fale {CatchAll}",
-            "hello {CatchAll}",
-            "{CatchAll}"
-          ]
-        }
-      ],
-      "types": []
+        ]
     }
-  }
 }

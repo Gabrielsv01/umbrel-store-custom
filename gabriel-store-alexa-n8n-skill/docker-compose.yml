@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   alexa-skill:
-    image: gabrielsv01/alexa-n8n-skill:1.0.2
+    image: gabrielsv01/alexa-n8n-skill:1.0.3
     container_name: alexa-n8n-skill
     ports:
       - "5174:5174"
