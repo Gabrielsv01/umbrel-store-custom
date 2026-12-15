@@ -58,4 +58,3 @@ make push VERSION=1.0.0
 ## Endpoint
 
 - Skill: `POST /api/alexa`
-- Exemplo público via gateway: `https://glib.share.zrok.io/api/alexa`

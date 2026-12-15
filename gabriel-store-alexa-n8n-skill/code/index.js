@@ -4,10 +4,31 @@ const Alexa = require('ask-sdk-core');
 const axios = require('axios');
 
 const N8N_URL = process.env.N8N_URL;
+const LAUNCH_MESSAGE = process.env.LAUNCH_MESSAGE || 'Olá! Como posso ajudar?';
+const ERROR_MESSAGE = process.env.ERROR_MESSAGE || 'Não consegui falar com o n8n.';
+const GENERIC_ERROR_MESSAGE = process.env.GENERIC_ERROR_MESSAGE || 'Desculpe, ocorreu um erro.';
+const REPROMPT_MESSAGE = process.env.REPROMPT_MESSAGE || 'Posso ajudar em mais alguma coisa?';
+
 if (!N8N_URL) {
     console.error('Missing required env var: N8N_URL');
     process.exit(1);
 }
+
+// Fala e avisa a Alexa que a próxima frase inteira vai para o CatchAll
+const ouvir = (handlerInput, fala) => handlerInput.responseBuilder
+    .speak(fala)
+    .reprompt(REPROMPT_MESSAGE)
+    .addElicitSlotDirective('CatchAll', {
+        name: 'HelloWorldIntent',
+        confirmationStatus: 'NONE',
+        slots: { CatchAll: { name: 'CatchAll', confirmationStatus: 'NONE' } }
+    })
+    .getResponse();
+
+const encerrar = (handlerInput) => handlerInput.responseBuilder
+    .speak('Até logo!')
+    .withShouldEndSession(true)
+    .getResponse();
 
 const HelloWorldIntentHandler = {
     canHandle(handlerInput) {
@@ -16,8 +37,11 @@ const HelloWorldIntentHandler = {
     },
     async handle(handlerInput) {
         const slotValue = Alexa.getSlotValue(handlerInput.requestEnvelope, 'CatchAll');
-        
-        let speakOutput = 'Não consegui falar com o n8n.';
+
+        if (!slotValue) return ouvir(handlerInput, LAUNCH_MESSAGE);
+        if (/^(parar|pare|cancelar|sair|tchau)$/i.test(slotValue.trim())) return encerrar(handlerInput);
+
+        let speakOutput = ERROR_MESSAGE;
         try {
             const { data } = await axios.post(N8N_URL, {
                 catchAll: slotValue,
@@ -29,10 +53,7 @@ const HelloWorldIntentHandler = {
             console.error('Error forwarding to n8n:', error.message);
         }
 
-        return handlerInput.responseBuilder
-            .speak(speakOutput)
-            .reprompt(speakOutput)
-            .getResponse();
+        return ouvir(handlerInput, speakOutput);
     }
 };
 
@@ -41,11 +62,25 @@ const LaunchRequestHandler = {
         return Alexa.getRequestType(handlerInput.requestEnvelope) === 'LaunchRequest';
     },
     handle(handlerInput) {
-        const speakOutput = 'Olá! Diga alguma coisa para o HelloWorld com o CatchAll.';
-        return handlerInput.responseBuilder
-            .speak(speakOutput)
-            .reprompt(speakOutput)
-            .getResponse();
+        return ouvir(handlerInput, LAUNCH_MESSAGE);
+    }
+};
+
+const StopHandler = {
+    canHandle(handlerInput) {
+        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
+            && ['AMAZON.StopIntent', 'AMAZON.CancelIntent']
+                .includes(Alexa.getIntentName(handlerInput.requestEnvelope));
+    },
+    handle: encerrar
+};
+
+const SessionEndedHandler = {
+    canHandle(handlerInput) {
+        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'SessionEndedRequest';
+    },
+    handle(handlerInput) {
+        return handlerInput.responseBuilder.getResponse();
     }
 };
 
@@ -56,19 +91,21 @@ const ErrorHandler = {
     handle(handlerInput, error) {
         console.error(`Error handled: ${error.message}`);
         return handlerInput.responseBuilder
-            .speak('Desculpe, ocorreu um erro.')
+            .speak(GENERIC_ERROR_MESSAGE)
             .getResponse();
     }
 };
 
-const skillBuilder = Alexa.SkillBuilders.custom()
+const skill = Alexa.SkillBuilders.custom()
     .addRequestHandlers(
         LaunchRequestHandler,
-        HelloWorldIntentHandler
+        HelloWorldIntentHandler,
+        StopHandler,
+        SessionEndedHandler
     )
-    .addErrorHandlers(ErrorHandler);
+    .addErrorHandlers(ErrorHandler)
+    .create();
 
-const skill = skillBuilder.create();
 const adapter = new ExpressAdapter(skill, false, false);
 
 const app = express();
