@@ -143,7 +143,7 @@ function ensureServiceConfig(
         summary: 'Serviço desconhecido',
         payload,
         httpStatus: 404,
-        body: 'Serviço de webhook não encontrado.',
+        body: 'Not Found',
         warning: `[${serviceName}] - Serviço desconhecido. Requisição rejeitada.`,
         meta,
     });
@@ -198,7 +198,7 @@ function resolveMatchedSubdomainRule(
         payload,
         details: normalizedSubPath,
         httpStatus: 404,
-        body: 'Subcaminho não permitido para este serviço.',
+        body: 'Not Found',
         meta,
     });
     return { ok: false, matchedSubdomainRule: undefined };
@@ -221,7 +221,7 @@ function ensureDestinationConfigured(
         summary: 'Serviço não configurado',
         payload,
         httpStatus: 404,
-        body: 'Serviço de webhook não encontrado.',
+        body: 'Not Found',
         meta,
     });
     return false;
@@ -258,7 +258,7 @@ function validateGetTokenIfNeeded(
         payload,
         details: `Header esperado: ${headerName}`,
         httpStatus: 401,
-        body: 'Token de acesso do webhook inválido ou ausente.',
+        body: 'Acesso negado.',
         meta,
     });
     return false;
@@ -367,8 +367,8 @@ function applyRequestFilter(
         status: 'filtered',
         summary: 'Requisição filtrada',
         payload,
-        httpStatus: 200,
-        body: 'OK, mas a requisição foi filtrada.',
+        httpStatus: 404,
+        body: 'Not Found',
         meta: { ...meta, filterReason },
     });
     return false;
