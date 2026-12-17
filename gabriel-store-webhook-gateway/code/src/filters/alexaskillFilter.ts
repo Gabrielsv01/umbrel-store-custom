@@ -1,10 +1,15 @@
 export function alexaskillFilter(payload: any, config: any): boolean {
-  const applicationId = payload?.session?.application?.applicationId;
-  if (config?.applicationId) {
-    if (!applicationId) return false;
-    if (config.applicationId !== String(applicationId)) {
-      return false;
-    }
+  const rawAppId = payload?.session?.application?.applicationId;
+  const applicationId =
+    typeof rawAppId === "string" || typeof rawAppId === "number"
+      ? String(rawAppId)
+      : null;
+
+  if (
+    config.applicationId &&
+    (!applicationId || config.applicationId !== applicationId)
+  ) {
+    return false;
   }
 
   if (config?.userIds) {
