@@ -12,15 +12,15 @@ Skill Alexa auto-hospedada (Express + ask-sdk) que recebe intents e repassa para
 
 Variáveis de ambiente:
 
-- `PORT` (padrão: `3000`)
-- `N8N_URL` (padrão: `http://10.0.0.214:5678/webhook/alexa-skill`)
+- `PORT` (padrão: `5174`)
+- `N8N_URL` (padrão: `http://localhost:5678/webhook/alexa-skill`)
 
 ## Rodar local (Node)
 
 ```bash
 cd code
 npm install
-PORT=3000 N8N_URL='http://10.0.0.214:5678/webhook/alexa-skill' node index.js
+PORT=5174 N8N_URL='http://localhost:5678/webhook/alexa-skill' node index.js
 ```
 
 ## Rodar com Docker Compose
