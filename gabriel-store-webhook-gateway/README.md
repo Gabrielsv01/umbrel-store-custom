@@ -124,7 +124,7 @@ webhook:
             - content-type
   subdomain:
     - path: rest/ping.view
-      # sem `filter` => sem filtragem nesta rota
+      # `filter: disabled` => sem filtragem nesta rota
     - path: rest/*
       filter:
         telegram:

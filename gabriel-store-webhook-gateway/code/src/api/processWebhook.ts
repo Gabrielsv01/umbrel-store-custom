@@ -193,7 +193,11 @@ function resolveMatchedSubdomainRule(
     normalizedSubPath,
     rules,
   );
-  if (matchedSubdomainRule) {
+  if (
+    matchedSubdomainRule &&
+    matchedSubdomainRule.filter !== undefined &&
+    String(matchedSubdomainRule.filter) !== "disabled"
+  ) {
     return { ok: true, matchedSubdomainRule };
   }
 
